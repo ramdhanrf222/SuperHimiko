@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Saya</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #fff;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 150px 2rem 100px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s 0.2s backwards;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: fadeInUp 1s 0.4s backwards;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 2rem;
+            background: rgba(255, 255, 255, 0.95);
+            margin-bottom: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            /* Menambahkan warna teks default untuk section */
+            color: #333; 
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: #667eea;
+        }
+
+        .about-content {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .about-image img {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-card {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            /* Pastikan warna teks di dalam kartu terlihat */
+            color: #444; 
+            height: 100%; /* Membuat kartu sama tinggi */
+            display: flex; /* Menggunakan flexbox */
+            flex-direction: column; /* Atur arah flex */
+            justify-content: center; /* Pusatkan konten secara vertikal */
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .skill-card h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .skill-card p {
+            flex-grow: 1; /* Biarkan paragraf mengambil ruang */
+        }
+        
+        .skill-card .klik-detail {
+            color: #667eea; 
+            display: block; 
+            margin-top: 10px; 
+            font-weight: bold;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .project-info {
+            padding: 1.5rem;
+        }
+
+        .project-info h3 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            font-family: 'Times New Roman', Times, serif;
+        }
+        
+        #contact h2 {
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* == STYLE UNTUK SECTION DETAIL == */
+        .detail-section-content {
+            max-width: 800px; 
+            margin: 0 auto; 
+            line-height: 1.8;
+        }
+
+        .detail-section-content h3 {
+            color: #667eea; 
+            margin-top: 2rem; 
+            margin-bottom: 1rem;
+        }
+        
+        .detail-section-content ul {
+            margin-left: 20px;
+            margin-bottom: 1rem;
+        }
+
+        .btn-kembali {
+            background: #764ba2; 
+            color: white;
+        }
+
+        /* == AKHIR STYLE SECTION DETAIL == */
+
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .about-content {
+                flex-direction: column;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Portfolio</div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">Tentang</a></li>
+                <li><a href="#skills">Keahlian</a></li>
+                <li><a href="#projects">Proyek</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <h1>Selamat Datang di Portfolio Saya</h1>
+        <p>Saya adalah seorang Web Developer yang passionate</p>
+        <a href="#contact" class="btn">Hubungi Saya</a>
+    </section>
+
+    <section id="about">
+        <h2>Tentang Saya</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>Halo! Saya adalah seorang web developer dengan pengalaman dalam membuat website modern dan responsif. Saya passionate dalam menciptakan pengalaman digital yang menarik dan fungsional.</p>
+                <br>
+                <p>Dengan keahlian di berbagai teknologi web, saya selalu siap untuk menghadapi tantangan baru dan terus belajar hal-hal baru dalam dunia teknologi.</p>
+            </div>
+            <div class="about-image">
+                <img src="https://via.placeholder.com/300" alt="Foto Profile">
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2>Keahlian Saya</h2>
+        <div class="skills-grid">
+            
+            <a href="#html-css-details" style="text-decoration: none;">
+                <div class="skill-card">
+                    <h3>HTML & CSS</h3>
+                    <p>Membuat struktur dan styling website yang menarik dan responsif</p>
+                    <span class="klik-detail">(Klik untuk Detail)</span>
+                </div>
+            </a>
+            
+            <a href="#js-details" style="text-decoration: none;">
+                <div class="skill-card">
+                    <h3>JavaScript</h3>
+                    <p>Mengembangkan interaktivitas dan fungsionalitas website</p>
+                    <span class="klik-detail">(Klik untuk Detail)</span>
+                </div>
+            </a>
+            
+            <a href="#responsive-details" style="text-decoration: none;">
+                <div class="skill-card">
+                    <h3>Responsive Design</h3>
+                    <p>Desain yang optimal untuk semua ukuran layar</p>
+                    <span class="klik-detail">(Klik untuk Detail)</span>
+                </div>
+            </a>
+            
+            <a href="#ui-ux-details" style="text-decoration: none;">
+                <div class="skill-card">
+                    <h3>UI/UX Design</h3>
+                    <p>Menciptakan pengalaman pengguna yang intuitif.</p>
+                    <span class="klik-detail">(Klik untuk Detail)</span>
+                </div>
+            </a>
+            </div>
+        
+        <div style="text-align: center; margin-top: 3rem;">
+            <a href="https://instagram.com/ramdhan_rf" target="_blank" style="display: inline-flex; align-items: center; gap: 10px; padding: 15px 30px; background: linear-gradient(135deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%); color: white; text-decoration: none; border-radius: 50px; font-weight: bold; transition: transform 0.3s, box-shadow 0.3s;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+                Follow Instagram @ramdhan_rf
+            </a>
+        </div>
+    </section>
+
+    <section id="html-css-details" style="background-color: #f4f7f6;">
+        <h2>Detail Keahlian: HTML & CSS</h2>
+        <div class="detail-section-content">
+            <p style="margin-bottom: 1.5rem;">HTML dan CSS adalah dua pilar fundamental dalam pembuatan website. Tanpa keduanya, web tidak akan memiliki struktur atau tampilan visual.</p>
+            
+            <h3>1. HTML (HyperText Markup Language)</h3>
+            <p>HTML adalah bahasa markup standar yang digunakan untuk membuat **struktur** atau kerangka dari sebuah halaman web.</p>
+            <ul>
+                <li><strong>Fokus:</strong> Konten dan struktur (paragraf, judul, gambar, link).</li>
+                <li><strong>Analogi:</strong> HTML adalah **rangka tulang** dari sebuah rumah.</li>
+            </ul>
+
+            <h3>2. CSS (Cascading Style Sheets)</h3>
+            <p>CSS adalah bahasa yang digunakan untuk **mendeskripsikan tampilan** atau gaya dari halaman web yang ditulis dalam HTML.</p>
+            <ul>
+                <li><strong>Fokus:</strong> Desain visual (warna, font, layout, animasi).</li>
+                <li><strong>Analogi:</strong> CSS adalah **cat, furnitur, dan dekorasi** dari rumah tersebut.</li>
+            </ul>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="#skills" class="btn btn-kembali">Kembali ke Keahlian</a>
+            </div>
+        </div>
+    </section>
+    
+    <section id="js-details" style="background-color: #f8f9fa;">
+        <h2>Detail Keahlian: JavaScript</h2>
+        <div class="detail-section-content">
+            <p style="margin-bottom: 1.5rem;">Jika HTML adalah tulang dan CSS adalah kulit, maka JavaScript adalah **otot dan otak**-nya. JavaScript adalah bahasa pemrograman yang membuat website menjadi interaktif dan dinamis.</p>
+            
+            <h3>Fungsi Utama JavaScript:</h3>
+            <ul>
+                <li><strong>Interaktivitas:</strong> Membuat elemen yang bereaksi terhadap aksi pengguna (contoh: tombol klik, form, pop-up).</li>
+                <li><strong>Manipulasi Konten:</strong> Mengubah, menambah, atau menghapus konten HTML dan CSS secara *real-time* tanpa perlu me-reload halaman.</li>
+                <li><strong>Komunikasi Asinkron:</strong> Mengambil data dari server (misal: API) dan menampilkannya di halaman (contoh: feed media sosial yang terus update).</li>
+                <li><strong>Logika & Fungsionalitas:</strong> Menjalankan kalkulasi, validasi form, dan mengontrol logika bisnis aplikasi.</li>
+            </ul>
+            <p>Keahlian ini (termasuk *smooth scrolling* di portofolio ini) dimungkinkan oleh JavaScript!</p>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="#skills" class="btn btn-kembali">Kembali ke Keahlian</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="responsive-details" style="background-color: #f4f7f6;">
+        <h2>Detail Keahlian: Responsive Design</h2>
+        <div class="detail-section-content">
+            <p style="margin-bottom: 1.5rem;"><strong>Desain Responsif</strong> adalah sebuah pendekatan dalam desain web yang membuat tampilan halaman web beradaptasi secara otomatis agar terlihat bagus di berbagai perangkat, mulai dari monitor desktop besar hingga layar ponsel kecil.</p>
+            
+            <h3>Mengapa Ini Penting?</h3>
+            <p>Saat ini, mayoritas pengguna mengakses internet melalui perangkat mobile. Website yang tidak responsif akan terlihat buruk, sulit dibaca, dan sulit dinavigasi di ponsel, sehingga pengguna akan meninggalkannya.</p>
+
+            <h3>Teknik Utama:</h3>
+            <ul>
+                <li><strong>Fluid Grids:</strong> Menggunakan satuan persentase (%) untuk lebar kolom, bukan piksel (px) yang kaku.</li>
+                <li><strong>Flexible Images:</strong> Memastikan gambar tidak melebihi lebar wadahnya (sering menggunakan `max-width: 100%`).</li>
+                <li><strong>CSS Media Queries:</strong> Ini adalah intinya. Media Queries mengizinkan kita menerapkan style CSS yang berbeda-beda berdasarkan ukuran layar (viewport) perangkat.</li>
+            </ul>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="#skills" class="btn btn-kembali">Kembali ke Keahlian</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="ui-ux-details" style="background-color: #f8f9fa;">
+        <h2>Detail Keahlian: UI/UX Design</h2>
+        <div class="detail-section-content">
+            <p style="margin-bottom: 1.5rem;">Saat Anda melihat "UI/UX Design", sebenarnya itu adalah dua disiplin ilmu yang berbeda namun saling berkaitan erat untuk menciptakan sebuah produk digital yang sukses.</p>
+            
+            <h3>1. UI (User Interface) Design</h3>
+            <p style="margin-bottom: 1rem;"><strong>UI atau Antarmuka Pengguna</strong> adalah tentang apa yang dilihat oleh pengguna. Ini adalah bagian visual dari produk.</p>
+            <ul>
+                <li><strong>Fokus:</strong> Tampilan dan nuansa, estetika, dan interaktivitas visual.</li>
+                <li><strong>Tugas:</strong> Mendesain tombol, ikon, palet warna, tipografi (font), layout halaman, dan elemen visual lainnya.</li>
+            </ul>
+
+            <h3>2. UX (User Experience) Design</h3>
+            <p style="margin-bottom: 1rem;"><strong>UX atau Pengalaman Pengguna</strong> adalah tentang apa yang dirasakan oleh pengguna saat menggunakan produk. Ini adalah proses "di balik layar".</p>
+            <ul>
+                <li><strong>Fokus:</strong> Fungsionalitas, kegunaan, dan alur penggunaan produk.</li>
+                <li><strong>Tugas:</strong> Riset pengguna, membuat alur pengguna (user flow), merancang arsitektur informasi, dan melakukan tes kegunaan.</li>
+            </ul>
+
+            <p style="margin-top: 2rem; font-weight: bold; text-align: center;">Singkatnya: UI adalah bagaimana tampilannya, UX adalah bagaimana fungsinya.</p>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="#skills" class="btn btn-kembali">Kembali ke Keahlian</a>
+            </div>
+        </div>
+    </section>
+    <section id="projects">
+        <h2>Proyek Saya</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-image">🌐</div>
+                <div class="project-info">
+                    <h3>Website Portfolio</h3>
+                    <p>Website portfolio modern dengan desain yang clean dan responsif</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-image">🛒</div>
+                <div class="project-info">
+                    <h3>E-Commerce</h3>
+                    <p>Platform e-commerce dengan fitur lengkap dan user-friendly</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-image">📱</div>
+                <div class="project-info">
+                    <h3>Landing Page</h3>
+                    <p>Landing page yang menarik dengan animasi smooth</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Hubungi Saya</h2>
+        <form class="contact-form" action="https://formsubmit.co/resiytbers@gmail.com" method="POST">
+            <input type="hidden" name="_subject" value="Pesan Baru dari Portfolio Website">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_next" value="https://claude.site/artifacts/thanks">
+            <div class="form-group">
+                <label for="name">Nama</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="message">Pesan</label>
+                <textarea id="message" name="message" required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Kirim Pesan</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Portfolio Saya. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling untuk navigasi
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form akan otomatis submit ke email via FormSubmit.co
+    </script>
+</body>
+</html>
